@@ -53,11 +53,6 @@
 			path = EmptyUIKitTests;
 			sourceTree = "<group>";
 		};
-		7B9E5FA52FCEBD870013955E /* EmptyUIKitUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = EmptyUIKitUITests;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,7 +85,6 @@
 			children = (
 				7B9E5F842FCEBD850013955E /* EmptyUIKit */,
 				7B9E5F9B2FCEBD870013955E /* EmptyUIKitTests */,
-				7B9E5FA52FCEBD870013955E /* EmptyUIKitUITests */,
 				7B9E5F832FCEBD850013955E /* Products */,
 			);
 			sourceTree = "<group>";
@@ -165,9 +159,6 @@
 			);
 			dependencies = (
 				7B9E5FA42FCEBD870013955E /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				7B9E5FA52FCEBD870013955E /* EmptyUIKitUITests */,
 			);
 			name = EmptyUIKitUITests;
 			packageProductDependencies = (
