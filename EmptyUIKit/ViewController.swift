@@ -1,8 +1,8 @@
 import UIKit
 class ViewModel {
-    enum State {
+    enum State: Equatable {
         case loading
-        case loaded
+        case loaded([String])
         case error
         
         var title: String? {
@@ -12,10 +12,12 @@ class ViewModel {
             case .loading:
                 return "Loading"
             case .error:
-                return nil
+                return "Error"
             }
         }
     }
+    
+    let service: ServiceProtocol
     
     var updatedState: (() -> Void)?
 
@@ -25,13 +27,23 @@ class ViewModel {
         }
     }
     
-    init() {
+    init(service: ServiceProtocol = Service()) {
         self.state = .loading
+        self.service = service
     }
     
     func fetchData() {
         //Fetch data or perform work. Update state
-        self.state = .loaded
+        Task {
+            self.state = .loading
+            do {
+                let data = try await service.fetchData()
+                self.state = .loaded(data)
+            }
+            catch {
+                self.state = .error
+            }
+        }
     }
 }
 class ViewController: UIViewController {
